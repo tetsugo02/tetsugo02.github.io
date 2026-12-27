@@ -81,6 +81,23 @@
     - name: "Open Source"
       iconName: "openSource"
 
+- title: "tetsugo02/lazylerobot - Author"
+  workType: "oss"
+  pinned: true
+  description:
+    ja: "LeRobotデータセットをターミナル上で整理するTUIツールを開発しています．カメラ映像と関節角の波形を見ながら，失敗したエピソードのトリミングや削除ができ，SSH越しでも動作します．"
+    en: "Developing a terminal UI for cleaning up LeRobot datasets: watch camera footage alongside joint curves, then trim or delete bad episodes, even over SSH."
+  link:
+    - "https://github.com/tetsugo02/lazylerobot"
+    - "https://tetsugo02.github.io/lazylerobot/"
+  badges:
+    - name: "Python"
+      iconName: "python"
+    - name: "TUI"
+      iconName: "terminal"
+    - name: "Open Source"
+      iconName: "openSource"
+
 - title: "keio-crl/robopy - Author"
   workType: "oss"
   pinned: true
