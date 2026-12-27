@@ -1,14 +1,14 @@
 import "../globals.css";
 import type { Metadata } from "next";
-import { Noto_Sans_JP } from "next/font/google";
+import { IBM_Plex_Sans_JP } from "next/font/google";
 import { notFound } from "next/navigation";
 import { ThemeProvider } from "@/components/atom/themeProvider";
 import { Navibar } from "@/components/organism/navbar";
 import { AppSidebar } from "@/components/organism/appSidebar";
 import { getDictionary, isLocale, locales, type Locale } from "@/i18n";
 
-const notoSansJP = Noto_Sans_JP({
-	variable: "--font-noto-sans-jp",
+const plexSansJP = IBM_Plex_Sans_JP({
+	variable: "--font-plex-sans-jp",
 	weight: ["400", "500", "600", "700"],
 	preload: false,
 });
@@ -82,7 +82,7 @@ export default async function LocaleLayout({
 	return (
 		<html lang={lang} suppressHydrationWarning>
 			<body
-				className={`${notoSansJP.variable} ${
+				className={`${plexSansJP.variable} ${
 					lang === "ja" ? "font-ja" : "font-en"
 				} bg-background text-foreground antialiased`}
 			>

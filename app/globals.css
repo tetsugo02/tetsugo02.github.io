@@ -135,7 +135,7 @@
 }
 
 .font-ja {
-	--page-font: var(--font-noto-sans-jp), "Noto Sans JP", sans-serif;
+	--page-font: var(--font-plex-sans-jp), "Hiragino Sans", "Noto Sans JP", sans-serif;
 }
 
 .font-en {
