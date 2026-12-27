@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowUpRight, CalendarDays, Landmark, Users } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { OgPreviewImage } from "@/components/ui/ogPreviewImage";
 import {
 	Dialog,
@@ -12,7 +11,7 @@ import {
 	DialogTrigger,
 } from "@/components/ui/dialog";
 import { getIconByName } from "@/lib/iconMapper";
-import { getWorkTypeBadge } from "@/lib/workHelper";
+import { formatWorkDate, getLinkLabel, getWorkTypeDotClass } from "@/lib/workHelper";
 import type { ResolvedWorkBlockType, WorkType } from "@/types/workBlockType";
 
 interface WorkLabels {
@@ -36,13 +35,16 @@ export const WorkBlock = ({
 }) => {
 	const primaryLink = work.link?.[0];
 	const isPublication = work.workType === "publication";
-	const typeBadge = getWorkTypeBadge(work.workType);
+	// The type label already says "Open Source" on OSS cards.
+	const tags = (work.badges ?? [])
+		.filter((badge) => !(work.workType === "oss" && badge.name === "Open Source"))
+		.slice(0, 4);
 
 	return (
 		<Dialog>
-			<article className="flex h-full min-h-[28rem] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-lg">
-				{isPublication && (
-					<div className="flex h-40 flex-col justify-end border-b border-violet-200 bg-violet-50 p-5 dark:border-violet-900/60 dark:bg-violet-950/40">
+			<article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-[border-color,box-shadow] duration-200 hover:border-foreground/25 hover:shadow-lg">
+				{isPublication ? (
+					<div className="flex aspect-[1200/630] flex-col justify-end bg-violet-50 p-5 dark:bg-violet-950/40">
 						<Landmark
 							aria-hidden="true"
 							className="mb-auto size-5 text-violet-700 dark:text-violet-300"
@@ -56,104 +58,87 @@ export const WorkBlock = ({
 							</p>
 						)}
 					</div>
+				) : work.imageUrl ? (
+					<OgPreviewImage
+						src={work.imageUrl}
+						fallback={primaryLink ? new URL(primaryLink).hostname : labels.noPreview}
+						loading={work.pinned ? "eager" : "lazy"}
+						className="aspect-[1200/630] border-b border-border"
+						imageClassName="object-cover dark:brightness-90"
+					/>
+				) : (
+					<div className="flex aspect-[1200/630] items-center justify-center border-b border-border bg-muted/40 px-5 text-xs text-muted-foreground">
+						<span className="truncate">
+							{primaryLink ? new URL(primaryLink).hostname : labels.noPreview}
+						</span>
+					</div>
 				)}
-				{!isPublication &&
-					(work.imageUrl ? (
-						<OgPreviewImage
-							src={work.imageUrl}
-							fallback={primaryLink ? new URL(primaryLink).hostname : labels.noPreview}
-							loading={work.pinned ? "eager" : "lazy"}
-							className="h-40 border-b border-border"
-							imageClassName="object-cover grayscale-[12%]"
-						/>
-					) : primaryLink ? (
-						<a
-							href={primaryLink}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="flex h-40 items-center justify-center gap-2 border-b border-border bg-muted/40 px-5 text-sm text-muted-foreground transition-colors hover:bg-muted"
-						>
-							<ArrowUpRight aria-hidden="true" className="size-5" />
-							<span className="truncate">{new URL(primaryLink).hostname}</span>
-						</a>
-					) : (
-						<div className="flex h-40 items-center justify-center border-b border-border bg-muted/40 text-xs text-muted-foreground">
-							{labels.noPreview}
-						</div>
-					))}
 
 				<div className="flex flex-1 flex-col p-5">
-					<div className="flex items-start justify-between gap-4">
+					<div className="flex items-center gap-2 text-xs text-muted-foreground">
 						<span
-							className={`rounded-md border px-2 py-1 text-xs font-semibold ${typeBadge.className}`}
-						>
-							{labels.types[work.workType]}
-						</span>
+							aria-hidden="true"
+							className={`size-2 rounded-full ${getWorkTypeDotClass(work.workType)}`}
+						/>
+						<span className="font-medium">{labels.types[work.workType]}</span>
 						{work.date && (
-							<span className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground">
-								<CalendarDays aria-hidden="true" className="size-3" />
-								{work.date}
-							</span>
+							<span className="ml-auto tabular-nums">{formatWorkDate(work.date)}</span>
 						)}
 					</div>
 
-					<h2
-						className={`mt-5 font-medium leading-snug ${isPublication ? "text-lg" : "text-xl"}`}
-					>
-						{work.title}
-					</h2>
+					<h3 className="mt-3 text-base font-semibold leading-snug">
+						<DialogTrigger asChild>
+							<button
+								type="button"
+								className="cursor-pointer text-left [overflow-wrap:anywhere] after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+							>
+								{work.title}
+							</button>
+						</DialogTrigger>
+					</h3>
 					{isPublication && work.authors && work.authors.length > 0 && (
-						<p className="mt-2 text-sm leading-6">{work.authors.join(", ")}</p>
+						<p className="mt-2 text-xs leading-5">{work.authors.join(", ")}</p>
 					)}
-					<p
-						className={`text-sm leading-7 text-muted-foreground ${
-							isPublication ? "mt-3 line-clamp-3" : "mt-4 line-clamp-4"
-						}`}
-					>
+					<p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">
 						{work.description}
 					</p>
 
-					<div className="mt-auto pt-5">
-						{work.badges && work.badges.length > 0 && (
-							<ul className="flex flex-wrap gap-2">
-								{work.badges.slice(0, 4).map((badge) => {
+					<div className="mt-auto">
+						{tags.length > 0 && (
+							<ul className="flex flex-wrap gap-1.5 pt-4">
+								{tags.map((badge) => {
 									const Icon = getIconByName(badge.iconName);
 									return (
-										<li key={badge.name}>
-											<Badge
-												variant="outline"
-												className="rounded-sm border-border bg-transparent font-normal text-muted-foreground"
-											>
-												{Icon && <Icon aria-hidden="true" className="mr-1 size-3" />}
-												{badge.name}
-											</Badge>
+										<li
+											key={badge.name}
+											className="flex items-center gap-1 rounded-md bg-muted px-2 py-1 text-xs leading-4 text-muted-foreground"
+										>
+											{Icon && <Icon aria-hidden="true" className="size-3" />}
+											{badge.name}
 										</li>
 									);
 								})}
 							</ul>
 						)}
 
-						<div
-							className={`flex gap-2 ${work.badges && work.badges.length > 0 ? "mt-4" : ""}`}
-						>
-							<DialogTrigger asChild>
-								<button
-									type="button"
-									className="flex flex-1 items-center justify-between rounded-lg border border-border px-3 py-2.5 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-								>
-									{labels.viewDetails}
-									{!isPublication && <ArrowUpRight aria-hidden="true" className="size-4" />}
-								</button>
-							</DialogTrigger>
-							{isPublication && primaryLink && (
+						<div className="mt-4 flex items-center justify-between gap-4 border-t border-border pt-3 text-sm">
+							<span
+								aria-hidden="true"
+								className="shrink-0 font-medium underline-offset-4 group-hover:underline"
+							>
+								{labels.viewDetails}
+							</span>
+							{primaryLink && (
 								<a
 									href={primaryLink}
 									target="_blank"
 									rel="noopener noreferrer"
-									className="flex flex-1 items-center justify-between rounded-lg border border-border px-3 py-2.5 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+									className="relative z-10 -my-2 flex min-w-0 items-center gap-1 rounded-sm py-2 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 								>
-									{labels.viewPaper}
-									<ArrowUpRight aria-hidden="true" className="size-4" />
+									<span className="truncate">
+										{isPublication ? labels.viewPaper : getLinkLabel(primaryLink)}
+									</span>
+									<ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
 								</a>
 							)}
 						</div>
@@ -192,7 +177,7 @@ export const WorkBlock = ({
 						{work.date && (
 							<p className="flex items-center gap-2">
 								<CalendarDays aria-hidden="true" className="size-4" />
-								{work.date}
+								{formatWorkDate(work.date)}
 							</p>
 						)}
 					</div>
