@@ -194,3 +194,24 @@
   description:
     ja: "日本人工知能学会全国大会2026で発表した論文です．感覚信頼度に基づく動的モダリティ統合を用いて，マルチモーダル世界モデルを構築する手法を提案しました．"
     en: "A paper presented at the JSAI 2026 Annual Conference. We proposed a method for constructing multimodal world models using dynamic modality integration based on sensory reliability."
+
+- title: "Multimodal World Models via Dynamic Modality Integration Based on Sensory Reliability"
+  workType: "publication"
+  date: "2026-9"
+  pinned: true
+  authors:
+    - ja: "董 哲豪"
+      en: "Zhehao Dong"
+    - ja: "藤井 健太朗"
+      en: "Kentaro Fujii"
+    - ja: "村田 真悟"
+      en: "Shingo Murata"
+  conference: "2026 IEEE International Conference on Development and Learning (ICDL)"
+  abstract: "Robust action generation is essential for real-world robot control, even when observations are corrupted by occlusion or noise. World models that capture environmental dynamics and multimodal observations such as vision and touch are promising for improving robustness. However, existing multimodal world models treat all modalities equally, even when some are degraded. This can corrupt latent-state inference and degrade both future observation prediction and downstream policy performance. To address this issue, we propose a dynamic modality integration method for a multimodal world model based on a mixture of products of experts (MoPoE). The proposed method estimates sensory reliability from reconstruction error and dynamically selects high-reliability modalities for robust posterior inference. We evaluate the proposed method using multimodal data collected from a dual-arm robotic object-manipulation task, under degraded visual and tactile observations caused by occlusion, zero input, and channel loss. We evaluate reconstruction performance and downstream action generation accuracy using a policy model conditioned on the latent states. The proposed method suppresses the influence of degraded modalities, leading to improved observation reconstruction and more accurate downstream action generation compared with existing multimodal world model baselines."
+  citation: 'Z. Dong, K. Fujii and S. Murata, "Multimodal World Models via Dynamic Modality Integration Based on Sensory Reliability," 2026 IEEE International Conference on Development and Learning (ICDL), Kyoto, Japan, 2026, pp. 1-6, doi: 10.1109/ICDL67399.2026.11817076.'
+  link:
+    - "https://ieeexplore.ieee.org/document/11817076"
+    - "https://doi.org/10.1109/icdl67399.2026.11817076"
+  description:
+    ja: "再構成誤差から感覚信頼度を推定し，信頼度の高いモダリティを動的に選択するMoPoEベースのマルチモーダル世界モデルを提案しました．双腕ロボットの物体操作タスクで，視覚・触覚が劣化した条件でも観測の再構成と行動生成の精度が向上することを示しました．"
+    en: "We proposed a MoPoE-based multimodal world model that estimates sensory reliability from reconstruction error and dynamically selects high-reliability modalities. On a dual-arm robotic object-manipulation task, it improved observation reconstruction and action generation accuracy even under degraded vision and touch."

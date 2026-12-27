@@ -20,6 +20,8 @@ interface WorkLabels {
 	noPreview: string;
 	viewDetails: string;
 	links: string;
+	abstract: string;
+	citation: string;
 	close: string;
 	types: Record<WorkType, string>;
 }
@@ -161,6 +163,28 @@ export const WorkBlock = ({
 				<p className="whitespace-pre-wrap text-sm leading-7 text-muted-foreground">
 					{work.description}
 				</p>
+
+				{work.abstract && (
+					<section className="border-t border-border pt-5">
+						<h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+							{labels.abstract}
+						</h3>
+						<p lang="en" className="mt-3 text-sm leading-7 text-muted-foreground">
+							{work.abstract}
+						</p>
+					</section>
+				)}
+
+				{work.citation && (
+					<section className="border-t border-border pt-5">
+						<h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+							{labels.citation}
+						</h3>
+						<p lang="en" className="mt-3 select-all break-words text-sm leading-7 text-muted-foreground">
+							{work.citation}
+						</p>
+					</section>
+				)}
 
 				{work.link && work.link.length > 0 && (
 					<div className="border-t border-border pt-5">

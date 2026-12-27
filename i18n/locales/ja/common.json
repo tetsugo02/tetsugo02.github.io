@@ -30,6 +30,8 @@
 		},
 		"empty": "該当する実績はありません。",
 		"noPreview": "プレビューはありません",
+		"abstract": "概要 (Abstract)",
+		"citation": "引用",
 		"viewDetails": "詳細を見る",
 		"links": "リンク",
 		"types": {

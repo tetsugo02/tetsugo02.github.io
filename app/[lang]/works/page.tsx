@@ -11,6 +11,8 @@ interface WorkLabels {
 	noPreview: string;
 	viewDetails: string;
 	links: string;
+	abstract: string;
+	citation: string;
 	close: string;
 	types: Record<WorkType, string>;
 }
@@ -37,7 +39,7 @@ const WorkGrid = ({
 	return (
 		<div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 			{filteredWorks.map((work) => (
-				<WorkBlock key={`${work.workType}-${work.title}`} work={work} labels={labels} />
+				<WorkBlock key={`${work.workType}-${work.title}-${work.date ?? ""}`} work={work} labels={labels} />
 			))}
 		</div>
 	);
@@ -86,6 +88,8 @@ const WorksPage = async ({ params }: { params: Promise<{ lang: string }> }) => {
 		noPreview: copy.noPreview,
 		viewDetails: copy.viewDetails,
 		links: copy.links,
+		abstract: copy.abstract,
+		citation: copy.citation,
 		close: dictionary.common.controls.close,
 		types: copy.types,
 	};

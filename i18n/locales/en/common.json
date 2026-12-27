@@ -30,6 +30,8 @@
 		},
 		"empty": "No works found.",
 		"noPreview": "No preview available",
+		"abstract": "Abstract",
+		"citation": "Citation",
 		"viewDetails": "View details",
 		"links": "Links",
 		"types": {
