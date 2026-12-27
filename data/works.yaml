@@ -1,6 +1,6 @@
 - title:
-    ja: "Progate Hackthon 2025 - AWS賞"
-    en: "Progate Hackthon 2025 - AWS Prize"
+    ja: "Progate Hackathon 2025 - AWS賞"
+    en: "Progate Hackathon 2025 - AWS Prize"
   workType: "event"
   date: "2025-03"
   pinned: true
@@ -17,8 +17,8 @@
       iconName: "cloud"
 
 - title:
-    ja: "AMD Open Robotics Hackthon 2025 - 3位"
-    en: "AMD Open Robotics Hackthon 2025 - 3rd Place"
+    ja: "AMD Open Robotics Hackathon 2025 - 3位"
+    en: "AMD Open Robotics Hackathon 2025 - 3rd Place"
   workType: "event"
   date: "2025-12"
   pinned: true
@@ -38,8 +38,8 @@
   workType: "oss"
   pinned: true
   description:
-    ja: "huggingface/lerobot type hintの実装及びmpypyエラーの修正を行い，使用者の利便性向上に貢献しました．"
-    en: "Contributed to the implementation of type hints and fixed mpypy errors in huggingface/lerobot, enhancing user convenience."
+    ja: "huggingface/lerobotのtype hintの実装及びmypyエラーの修正を行い，使用者の利便性向上に貢献しました．"
+    en: "Contributed to the implementation of type hints and fixed mypy errors in huggingface/lerobot, enhancing user convenience."
   link:
     - "https://github.com/huggingface/lerobot"
   badges:
@@ -59,7 +59,7 @@
   badges:
     - name: "Python"
       iconName: "python"
-    - name: "Typescript"
+    - name: "TypeScript"
       iconName: "typescript"
     - name: "Open Source"
       iconName: "openSource"
@@ -127,7 +127,7 @@
 
 - title:
     ja: "SlurmによるGPUクラスタの構築手順 ①"
-    en: "Building a GPU Cluster with Slurm Part 1(Japanese)"
+    en: "Building a GPU Cluster with Slurm Part 1 (Japanese)"
   workType: "article"
   date: "2025-08"
   link:
@@ -193,7 +193,7 @@
   link:
     - "https://doi.org/10.11517/pjsai.JSAI2026.0_1E4OS39b03"
   description:
-    ja: "日本人工知能学会全国大会2026で発表した論文です．感覚信頼度に基づく動的モダリティ統合を用いて，マルチモーダル世界モデルを構築する手法を提案しました．"
+    ja: "人工知能学会全国大会2026で発表した論文です．感覚信頼度に基づく動的モダリティ統合を用いて，マルチモーダル世界モデルを構築する手法を提案しました．"
     en: "A paper presented at the JSAI 2026 Annual Conference. We proposed a method for constructing multimodal world models using dynamic modality integration based on sensory reliability."
 
 - title: "Multimodal World Models via Dynamic Modality Integration Based on Sensory Reliability"

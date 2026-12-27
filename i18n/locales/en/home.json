@@ -4,10 +4,10 @@
 		"eyebrow": "Software Engineer · Researcher",
 		"subtitle": "I build reliable systems and explore intelligent machines.",
 		"main": [
-			"I am an master program student at Keio University in Japan.",
+			"I am a master's student at Keio University in Japan.",
 			"I work as a research engineer intern and contribute to open-source software."
 		],
-		"interests": ["Machine Learning", "Computer Network", "Operating System"],
+		"interests": ["Machine Learning", "Computer Networks", "Operating Systems"],
 		"education": [
 			{
 				"field": "Keio University, Faculty of Science and Technology",
