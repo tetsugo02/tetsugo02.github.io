@@ -19,6 +19,7 @@ interface WorkLabels {
 	empty: string;
 	noPreview: string;
 	viewDetails: string;
+	viewPaper: string;
 	links: string;
 	abstract: string;
 	citation: string;
@@ -34,16 +35,29 @@ export const WorkBlock = ({
 	labels: WorkLabels;
 }) => {
 	const primaryLink = work.link?.[0];
+	const isPublication = work.workType === "publication";
 	const typeBadge = getWorkTypeBadge(work.workType);
 
 	return (
 		<Dialog>
-			<article
-				className={`flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-lg ${
-					work.workType === "publication" ? "min-h-[20rem]" : "min-h-[28rem]"
-				}`}
-			>
-				{work.workType !== "publication" &&
+			<article className="flex h-full min-h-[28rem] flex-col overflow-hidden rounded-xl border border-border bg-card shadow-sm transition-shadow hover:shadow-lg">
+				{isPublication && (
+					<div className="flex h-40 flex-col justify-end border-b border-violet-200 bg-violet-50 p-5 dark:border-violet-900/60 dark:bg-violet-950/40">
+						<Landmark
+							aria-hidden="true"
+							className="mb-auto size-5 text-violet-700 dark:text-violet-300"
+						/>
+						<p className="text-2xl font-semibold tracking-tight text-violet-950 dark:text-violet-100">
+							{work.conferenceShort ?? work.conference}
+						</p>
+						{work.conferenceShort && work.conference && (
+							<p className="mt-1 line-clamp-2 text-xs leading-5 text-violet-900/80 dark:text-violet-200/80">
+								{work.conference}
+							</p>
+						)}
+					</div>
+				)}
+				{!isPublication &&
 					(work.imageUrl ? (
 						<OgPreviewImage
 							src={work.imageUrl}
@@ -83,8 +97,19 @@ export const WorkBlock = ({
 						)}
 					</div>
 
-					<h2 className="mt-5 text-xl font-medium leading-snug">{work.title}</h2>
-					<p className="mt-4 line-clamp-4 text-sm leading-7 text-muted-foreground">
+					<h2
+						className={`mt-5 font-medium leading-snug ${isPublication ? "text-lg" : "text-xl"}`}
+					>
+						{work.title}
+					</h2>
+					{isPublication && work.authors && work.authors.length > 0 && (
+						<p className="mt-2 text-sm leading-6">{work.authors.join(", ")}</p>
+					)}
+					<p
+						className={`text-sm leading-7 text-muted-foreground ${
+							isPublication ? "mt-3 line-clamp-3" : "mt-4 line-clamp-4"
+						}`}
+					>
 						{work.description}
 					</p>
 
@@ -108,17 +133,30 @@ export const WorkBlock = ({
 							</ul>
 						)}
 
-						<DialogTrigger asChild>
-							<button
-								type="button"
-								className={`flex w-full items-center justify-between rounded-lg border border-border px-3 py-2.5 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-									work.badges && work.badges.length > 0 ? "mt-4" : ""
-								}`}
-							>
-								{labels.viewDetails}
-								<ArrowUpRight aria-hidden="true" className="size-4" />
-							</button>
-						</DialogTrigger>
+						<div
+							className={`flex gap-2 ${work.badges && work.badges.length > 0 ? "mt-4" : ""}`}
+						>
+							<DialogTrigger asChild>
+								<button
+									type="button"
+									className="flex flex-1 items-center justify-between rounded-lg border border-border px-3 py-2.5 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+								>
+									{labels.viewDetails}
+									{!isPublication && <ArrowUpRight aria-hidden="true" className="size-4" />}
+								</button>
+							</DialogTrigger>
+							{isPublication && primaryLink && (
+								<a
+									href={primaryLink}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="flex flex-1 items-center justify-between rounded-lg border border-border px-3 py-2.5 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+								>
+									{labels.viewPaper}
+									<ArrowUpRight aria-hidden="true" className="size-4" />
+								</a>
+							)}
+						</div>
 					</div>
 				</div>
 			</article>

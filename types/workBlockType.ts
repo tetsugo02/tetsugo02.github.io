@@ -10,6 +10,7 @@ export interface WorkBlockType {
 	description: LocalizedText;
 	authors?: LocalizedText[];
 	conference?: LocalizedText;
+	conferenceShort?: string;
 	abstract?: string;
 	citation?: string;
 	badges?: BadgeType[];

@@ -189,6 +189,7 @@
   conference:
     ja: "人工知能学会全国大会2026"
     en: "JSAI 2026 Annual Conference"
+  conferenceShort: "JSAI 2026"
   link:
     - "https://doi.org/10.11517/pjsai.JSAI2026.0_1E4OS39b03"
   description:
@@ -207,6 +208,7 @@
     - ja: "村田 真悟"
       en: "Shingo Murata"
   conference: "2026 IEEE International Conference on Development and Learning (ICDL)"
+  conferenceShort: "ICDL 2026"
   abstract: "Robust action generation is essential for real-world robot control, even when observations are corrupted by occlusion or noise. World models that capture environmental dynamics and multimodal observations such as vision and touch are promising for improving robustness. However, existing multimodal world models treat all modalities equally, even when some are degraded. This can corrupt latent-state inference and degrade both future observation prediction and downstream policy performance. To address this issue, we propose a dynamic modality integration method for a multimodal world model based on a mixture of products of experts (MoPoE). The proposed method estimates sensory reliability from reconstruction error and dynamically selects high-reliability modalities for robust posterior inference. We evaluate the proposed method using multimodal data collected from a dual-arm robotic object-manipulation task, under degraded visual and tactile observations caused by occlusion, zero input, and channel loss. We evaluate reconstruction performance and downstream action generation accuracy using a policy model conditioned on the latent states. The proposed method suppresses the influence of degraded modalities, leading to improved observation reconstruction and more accurate downstream action generation compared with existing multimodal world model baselines."
   citation: 'Z. Dong, K. Fujii and S. Murata, "Multimodal World Models via Dynamic Modality Integration Based on Sensory Reliability," 2026 IEEE International Conference on Development and Learning (ICDL), Kyoto, Japan, 2026, pp. 1-6, doi: 10.1109/ICDL67399.2026.11817076.'
   link:

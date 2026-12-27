@@ -10,6 +10,7 @@ interface WorkLabels {
 	empty: string;
 	noPreview: string;
 	viewDetails: string;
+	viewPaper: string;
 	links: string;
 	abstract: string;
 	citation: string;
@@ -87,6 +88,7 @@ const WorksPage = async ({ params }: { params: Promise<{ lang: string }> }) => {
 		empty: copy.empty,
 		noPreview: copy.noPreview,
 		viewDetails: copy.viewDetails,
+		viewPaper: copy.viewPaper,
 		links: copy.links,
 		abstract: copy.abstract,
 		citation: copy.citation,
