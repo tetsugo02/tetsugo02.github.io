@@ -71,6 +71,7 @@ const main = async () => {
 			publicPathPrefix: "/generated/works",
 			label: "works",
 			allowFallbackToRemote: true,
+			refresh,
 		});
 		return;
 	}
@@ -95,10 +96,20 @@ const main = async () => {
 		}
 
 		try {
-			nextPreviews[url] = await fetchPreview(url);
+			const preview = await fetchPreview(url);
+			if (!preview.image && previews[url]?.image) {
+				throw new Error("No Open Graph image was found");
+			}
+			nextPreviews[url] = preview;
 			console.log(`Generated works preview: ${url}`);
 		} catch (error) {
 			const errorMessage = getErrorMessage(error);
+			if (previews[url]?.image && !previews[url]?.error) {
+				nextPreviews[url] = previews[url];
+				console.warn(`Kept existing works preview: ${url} (${errorMessage})`);
+				continue;
+			}
+
 			const fallbackImage = getGithubRepoFallbackImage(url);
 			if (fallbackImage) {
 				nextPreviews[url] = {

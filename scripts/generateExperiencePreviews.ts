@@ -78,6 +78,7 @@ const main = async () => {
 			imageDir,
 			publicPathPrefix: "/generated/experience",
 			label: "experience",
+			refresh,
 		});
 		return;
 	}
@@ -102,7 +103,15 @@ const main = async () => {
 		}
 
 		try {
-			nextPreviews[source.key] = await fetchPreview(source);
+			const preview = await fetchPreview(source);
+			const previous = previews[source.key];
+			// With an explicit ogUrl the page fetch may fail; keep the last known metadata then.
+			nextPreviews[source.key] = {
+				...preview,
+				title: preview.title || previous?.title || "",
+				description: preview.description || previous?.description || "",
+				siteName: preview.siteName || previous?.siteName || "",
+			};
 			console.log(`Generated experience preview: ${source.pageUrl}`);
 		} catch (error) {
 			const errorMessage = getErrorMessage(error);

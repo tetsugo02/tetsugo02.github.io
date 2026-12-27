@@ -89,6 +89,7 @@ export const generateStaticPreviews = async ({
 	publicPathPrefix,
 	label,
 	allowFallbackToRemote = false,
+	refresh = false,
 }: {
 	previewPath: string;
 	staticPreviewPath: string;
@@ -96,8 +97,11 @@ export const generateStaticPreviews = async ({
 	publicPathPrefix: string;
 	label: string;
 	allowFallbackToRemote?: boolean;
+	/** Download again even when cached, keeping the last good image on failure. */
+	refresh?: boolean;
 }) => {
 	const previews = readJson<PreviewMap>(previewPath, {});
+	const previousStaticPreviews = readJson<PreviewMap>(staticPreviewPath, {});
 	const staticPreviews: PreviewMap = {};
 	const retainedFiles = new Set<string>();
 
@@ -118,7 +122,15 @@ export const generateStaticPreviews = async ({
 		const cachedFile = fs
 			.readdirSync(imageDir)
 			.find((fileName) => fileName.startsWith(`${imageHash}.`));
-		let fileName = cachedFile;
+		// The image URL itself can change between refreshes, so also look up the last image by key.
+		const previousImage = previousStaticPreviews[key]?.image ?? "";
+		const previousFile = previousImage.startsWith(`${publicPathPrefix}/`)
+			? path.basename(previousImage)
+			: "";
+		const lastGoodFile =
+			cachedFile ??
+			(previousFile && fs.existsSync(path.join(imageDir, previousFile)) ? previousFile : undefined);
+		let fileName = refresh ? undefined : cachedFile;
 
 		if (!fileName) {
 			try {
@@ -140,12 +152,19 @@ export const generateStaticPreviews = async ({
 				);
 				console.log(`Downloaded static ${label} OG image: ${key}`);
 			} catch (error) {
-				if (!allowFallbackToRemote) throw error;
-				console.warn(
-					`Failed to download static ${label} OG image, keeping remote URL: ${key} (${getErrorMessage(error)})`
-				);
-				staticPreviews[key] = preview;
-				continue;
+				if (lastGoodFile) {
+					fileName = lastGoodFile;
+					console.warn(
+						`Failed to download static ${label} OG image, keeping cached image: ${key} (${getErrorMessage(error)})`
+					);
+				} else {
+					if (!allowFallbackToRemote) throw error;
+					console.warn(
+						`Failed to download static ${label} OG image, keeping remote URL: ${key} (${getErrorMessage(error)})`
+					);
+					staticPreviews[key] = preview;
+					continue;
+				}
 			}
 		}
 

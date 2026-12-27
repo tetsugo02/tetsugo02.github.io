@@ -3,6 +3,9 @@ name: Deploy Next.js to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    # Refresh OG images every 3 days (also keeps the image caches from expiring after 7 unused days).
+    - cron: "17 18 */3 * *"
   workflow_dispatch:
 
 permissions:
@@ -41,24 +44,28 @@ jobs:
       - name: Restore Experience OG images
         uses: actions/cache@v4
         with:
-          path: public/generated/experience
-          key: experience-og-${{ hashFiles('data/experience-preview.json', 'i18n/locales/*/home.json', 'scripts/generateExperiencePreviews.ts', 'scripts/previewUtils.ts') }}
+          path: |
+            public/generated/experience
+            .cache/experience-preview.json
+          key: experience-og-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             experience-og-
 
       - name: Generate static Experience OG images
-        run: pnpm generate:experience-preview && pnpm generate:experience-preview:static
+        run: pnpm generate:experience-preview:refresh && pnpm generate:experience-preview:static --refresh
 
       - name: Restore Works OG images
         uses: actions/cache@v4
         with:
-          path: public/generated/works
-          key: works-og-${{ hashFiles('data/works-preview.json', 'data/works.yaml', 'scripts/generateWorksPreviews.ts', 'scripts/previewUtils.ts') }}
+          path: |
+            public/generated/works
+            .cache/works-preview.json
+          key: works-og-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             works-og-
 
       - name: Generate static Works OG images
-        run: pnpm generate:works-preview && pnpm generate:works-preview:static
+        run: pnpm generate:works-preview:refresh && pnpm generate:works-preview:static --refresh
 
       - name: Build static site
         run: pnpm build
